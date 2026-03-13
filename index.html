@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Aurix – Smart Hearing Guard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== SPLASH SCREEN ===== -->
+  <section id="screen-splash" class="screen active">
+    <div class="splash-bg">
+      <div class="splash-grid"></div>
+      <div class="splash-orb orb-1"></div>
+      <div class="splash-orb orb-2"></div>
+    </div>
+    <div class="splash-content">
+      <div class="splash-logo-wrap">
+        <img id="splash-logo" src="" alt="Aurix Logo" class="splash-logo" />
+        <div class="splash-logo-glow"></div>
+      </div>
+      <p class="splash-tagline">Smart Hearing Guardian</p>
+      <div class="splash-loader">
+        <div class="loader-bar">
+          <div class="loader-fill" id="splash-loader-fill"></div>
+        </div>
+        <span class="loader-text" id="splash-loader-text">Initializing...</span>
+      </div>
+    </div>
+    <div class="splash-version">v1.0.0 · Rule 60–60–60</div>
+  </section>
+
+  <!-- ===== DASHBOARD ===== -->
+  <section id="screen-dashboard" class="screen">
+    <!-- TOP NAV -->
+    <header class="top-nav">
+      <div class="nav-logo">
+        <img id="dash-logo" src="" alt="Aurix" class="nav-logo-img" />
+        <span class="nav-title">AURIX</span>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn" id="btn-settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="screen-body scrollable">
+
+      <!-- TWS STATUS CARD -->
+      <div class="card card-status" id="card-tws-status">
+        <div class="status-indicator" id="tws-indicator">
+          <div class="status-ring">
+            <div class="status-pulse" id="tws-pulse"></div>
+            <svg class="status-icon-svg" viewBox="0 0 48 48">
+              <!-- TWS / earbud icon -->
+              <ellipse cx="16" cy="24" rx="8" ry="10" fill="none" stroke="currentColor" stroke-width="2"/>
+              <ellipse cx="32" cy="24" rx="8" ry="10" fill="none" stroke="currentColor" stroke-width="2"/>
+              <line x1="24" y1="14" x2="24" y2="10" stroke="currentColor" stroke-width="2"/>
+              <circle cx="24" cy="8" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="status-text-wrap">
+            <span class="status-label" id="tws-status-label">No Device</span>
+            <span class="status-sub" id="tws-status-sub">Connect your TWS to start</span>
+          </div>
+        </div>
+        <button class="btn-connect" id="btn-connect-tws">
+          <span id="connect-btn-text">Connect TWS</span>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 3a7 7 0 100 14A7 7 0 0010 3zm0 12.5A5.5 5.5 0 1110 4.5a5.5 5.5 0 010 11z"/><path d="M10 7v3l2 1.5"/></svg>
+        </button>
+      </div>
+
+      <!-- MONITORING GRID -->
+      <div class="monitoring-grid">
+
+        <!-- VOLUME CARD -->
+        <div class="card card-mini card-volume">
+          <div class="mini-label">Volume</div>
+          <div class="volume-arc-wrap">
+            <svg class="volume-arc" viewBox="0 0 100 60">
+              <path class="arc-bg" d="M10 55 A 45 45 0 0 1 90 55" fill="none" stroke-width="8" stroke-linecap="round"/>
+              <path class="arc-fill" id="volume-arc-fill" d="M10 55 A 45 45 0 0 1 90 55" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 141.4"/>
+              <text x="50" y="52" text-anchor="middle" class="arc-text" id="volume-text">0%</text>
+            </svg>
+          </div>
+          <div class="mini-badge" id="volume-badge">SAFE</div>
+        </div>
+
+        <!-- TIMER CARD -->
+        <div class="card card-mini card-timer">
+          <div class="mini-label">Usage Timer</div>
+          <div class="timer-display">
+            <span class="timer-val" id="timer-display">00:00</span>
+            <span class="timer-max">/ 60:00</span>
+          </div>
+          <div class="timer-bar-wrap">
+            <div class="timer-bar">
+              <div class="timer-bar-fill" id="timer-bar-fill" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="mini-badge" id="timer-badge">PAUSED</div>
+        </div>
+
+      </div>
+
+      <!-- REST TIMER CARD (hidden by default) -->
+      <div class="card card-rest hidden" id="card-rest">
+        <div class="rest-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87m-4-12a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="rest-info">
+          <span class="rest-title">Rest Your Ears</span>
+          <span class="rest-sub">Listening resumes in</span>
+          <span class="rest-countdown" id="rest-countdown">60:00</span>
+        </div>
+        <div class="rest-progress-ring">
+          <svg viewBox="0 0 60 60">
+            <circle class="rest-ring-bg" cx="30" cy="30" r="25" fill="none" stroke-width="4"/>
+            <circle class="rest-ring-fill" id="rest-ring-fill" cx="30" cy="30" r="25" fill="none" stroke-width="4" stroke-dasharray="157 157" stroke-dashoffset="0"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- TODAY SNAPSHOT -->
+      <div class="card card-snapshot">
+        <div class="snapshot-header">
+          <span class="snap-title">Today's Overview</span>
+          <span class="snap-date" id="snap-date"></span>
+        </div>
+        <div class="snapshot-row">
+          <div class="snap-item">
+            <span class="snap-val" id="snap-total-time">0m</span>
+            <span class="snap-key">Total Use</span>
+          </div>
+          <div class="snap-divider"></div>
+          <div class="snap-item">
+            <span class="snap-val" id="snap-avg-vol">0%</span>
+            <span class="snap-key">Avg Volume</span>
+          </div>
+          <div class="snap-divider"></div>
+          <div class="snap-item">
+            <span class="snap-val" id="snap-warnings">0</span>
+            <span class="snap-key">Warnings</span>
+          </div>
+          <div class="snap-divider"></div>
+          <div class="snap-item">
+            <span class="snap-val" id="snap-sessions">0</span>
+            <span class="snap-key">Sessions</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RISK SCORE MINI -->
+      <div class="card card-risk-mini" id="btn-goto-risk">
+        <div class="risk-left">
+          <span class="risk-mini-label">Hearing Risk Score</span>
+          <span class="risk-mini-score" id="risk-mini-score">—</span>
+          <span class="risk-mini-status" id="risk-mini-status">No data yet</span>
+        </div>
+        <div class="risk-gauge-wrap">
+          <svg class="risk-gauge" viewBox="0 0 80 50">
+            <path d="M5 45 A 38 38 0 0 1 75 45" fill="none" stroke="#1a3a5c" stroke-width="6" stroke-linecap="round"/>
+            <path id="risk-gauge-fill" d="M5 45 A 38 38 0 0 1 75 45" fill="none" stroke="#629FAD" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 119.4"/>
+          </svg>
+        </div>
+        <svg class="card-arrow" viewBox="0 0 20 20" fill="currentColor"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"/></svg>
+      </div>
+
+    </div><!-- end .screen-body -->
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-tab active" data-screen="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-tab" data-screen="report">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Report</span>
+      </button>
+      <button class="nav-tab" data-screen="risk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Risk</span>
+      </button>
+      <button class="nav-tab" data-screen="tips">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Tips</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ===== LISTENING REPORT ===== -->
+  <section id="screen-report" class="screen">
+    <header class="page-header">
+      <button class="back-btn" data-back="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      </button>
+      <h1 class="page-title">Listening Report</h1>
+      <div class="header-spacer"></div>
+    </header>
+
+    <div class="screen-body scrollable">
+
+      <!-- DATE TABS -->
+      <div class="date-tabs" id="date-tabs">
+        <button class="date-tab active" data-day="0">Today</button>
+        <button class="date-tab" data-day="1">Yesterday</button>
+        <button class="date-tab" data-day="2">2d ago</button>
+        <button class="date-tab" data-day="3">3d ago</button>
+      </div>
+
+      <!-- SUMMARY STRIP -->
+      <div class="report-summary">
+        <div class="rsum-item">
+          <div class="rsum-icon rsum-icon-time">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <span class="rsum-val" id="report-total-time">0 min</span>
+            <span class="rsum-key">Total Usage</span>
+          </div>
+        </div>
+        <div class="rsum-item">
+          <div class="rsum-icon rsum-icon-vol">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          </div>
+          <div>
+            <span class="rsum-val" id="report-avg-vol">0%</span>
+            <span class="rsum-key">Avg Volume</span>
+          </div>
+        </div>
+        <div class="rsum-item">
+          <div class="rsum-icon rsum-icon-warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div>
+            <span class="rsum-val" id="report-warnings">0</span>
+            <span class="rsum-key">Warnings</span>
+          </div>
+        </div>
+        <div class="rsum-item">
+          <div class="rsum-icon rsum-icon-sess">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div>
+            <span class="rsum-val" id="report-sessions">0</span>
+            <span class="rsum-key">Sessions</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- USAGE CHART -->
+      <div class="card card-chart">
+        <div class="chart-header">
+          <span class="chart-title">Usage Duration</span>
+          <span class="chart-sub">Last 7 days (minutes)</span>
+        </div>
+        <div class="chart-area" id="chart-area">
+          <canvas id="usage-chart" height="160"></canvas>
+        </div>
+      </div>
+
+      <!-- VOLUME CHART -->
+      <div class="card card-chart">
+        <div class="chart-header">
+          <span class="chart-title">Average Volume</span>
+          <span class="chart-sub">Last 7 days (%)</span>
+        </div>
+        <div class="chart-area">
+          <canvas id="volume-chart" height="160"></canvas>
+        </div>
+      </div>
+
+      <!-- SESSION LOG -->
+      <div class="card card-sessions">
+        <div class="sessions-header">
+          <span class="sess-title">Session Log</span>
+          <span class="sess-count" id="sess-count-label">0 sessions</span>
+        </div>
+        <div class="sessions-list" id="sessions-list">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
+            <span>No sessions recorded today</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-tab" data-screen="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-tab active" data-screen="report">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Report</span>
+      </button>
+      <button class="nav-tab" data-screen="risk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Risk</span>
+      </button>
+      <button class="nav-tab" data-screen="tips">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Tips</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ===== HEARING RISK ===== -->
+  <section id="screen-risk" class="screen">
+    <header class="page-header">
+      <button class="back-btn" data-back="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      </button>
+      <h1 class="page-title">Hearing Risk</h1>
+      <div class="header-spacer"></div>
+    </header>
+
+    <div class="screen-body scrollable">
+
+      <!-- BIG SCORE CARD -->
+      <div class="card card-big-score">
+        <div class="big-score-ring">
+          <svg viewBox="0 0 200 130">
+            <path class="bsr-bg" d="M20 115 A 90 90 0 0 1 180 115" fill="none" stroke-width="14" stroke-linecap="round"/>
+            <path class="bsr-fill" id="bsr-fill" d="M20 115 A 90 90 0 0 1 180 115" fill="none" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 282.7"/>
+          </svg>
+          <div class="big-score-center">
+            <span class="big-score-val" id="big-score-val">0</span>
+            <span class="big-score-label">/ 100</span>
+          </div>
+        </div>
+        <div class="big-score-status" id="big-score-status">
+          <span class="status-badge" id="risk-status-badge">SAFE</span>
+          <p id="risk-status-desc">Your hearing is well protected. Keep up the great habits!</p>
+        </div>
+      </div>
+
+      <!-- RISK FACTORS -->
+      <div class="card card-factors">
+        <div class="factors-title">Risk Factors</div>
+        <div class="factor-row">
+          <div class="factor-label">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="9"/><polyline points="10 5 10 10 14 12"/></svg>
+            Duration per day
+          </div>
+          <div class="factor-bar-wrap">
+            <div class="factor-bar"><div class="factor-fill" id="factor-duration" style="width:0%"></div></div>
+          </div>
+          <span class="factor-val" id="factor-duration-val">Low</span>
+        </div>
+        <div class="factor-row">
+          <div class="factor-label">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="9 5 4 9 1 9 1 13 4 13 9 17 9 5"/><path d="M16 8a4 4 0 0 1 0 4"/></svg>
+            Volume level
+          </div>
+          <div class="factor-bar-wrap">
+            <div class="factor-bar"><div class="factor-fill" id="factor-volume" style="width:0%"></div></div>
+          </div>
+          <span class="factor-val" id="factor-volume-val">Low</span>
+        </div>
+        <div class="factor-row">
+          <div class="factor-label">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 18s7-3.5 7-8.75A7 7 0 0 0 3 9.25C3 14.5 10 18 10 18z"/></svg>
+            Overage frequency
+          </div>
+          <div class="factor-bar-wrap">
+            <div class="factor-bar"><div class="factor-fill" id="factor-overage" style="width:0%"></div></div>
+          </div>
+          <span class="factor-val" id="factor-overage-val">Low</span>
+        </div>
+      </div>
+
+      <!-- TREND CHART -->
+      <div class="card card-chart">
+        <div class="chart-header">
+          <span class="chart-title">Risk Score Trend</span>
+          <span class="chart-sub">Last 7 days</span>
+        </div>
+        <div class="chart-area">
+          <canvas id="risk-chart" height="160"></canvas>
+        </div>
+      </div>
+
+      <!-- RISK LEGEND -->
+      <div class="card card-legend">
+        <div class="legend-title">Score Reference</div>
+        <div class="legend-row">
+          <div class="legend-dot" style="background:#4ade80"></div>
+          <div class="legend-range">0 – 30</div>
+          <div class="legend-label">Safe · Low risk, keep it up</div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-dot" style="background:#facc15"></div>
+          <div class="legend-range">31 – 60</div>
+          <div class="legend-label">Caution · Monitor your habits</div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-dot" style="background:#f97316"></div>
+          <div class="legend-range">61 – 80</div>
+          <div class="legend-label">Warning · Reduce usage</div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-dot" style="background:#ef4444"></div>
+          <div class="legend-range">81 – 100</div>
+          <div class="legend-label">Danger · Immediate rest needed</div>
+        </div>
+      </div>
+
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-tab" data-screen="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-tab" data-screen="report">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Report</span>
+      </button>
+      <button class="nav-tab active" data-screen="risk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Risk</span>
+      </button>
+      <button class="nav-tab" data-screen="tips">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Tips</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ===== EDUCATIONAL TIPS ===== -->
+  <section id="screen-tips" class="screen">
+    <header class="page-header">
+      <button class="back-btn" data-back="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      </button>
+      <h1 class="page-title">Ear Health Tips</h1>
+      <div class="header-spacer"></div>
+    </header>
+
+    <div class="screen-body scrollable">
+
+      <!-- RULE 60 BANNER -->
+      <div class="card card-rule60">
+        <div class="rule60-badge">60–60–60 RULE</div>
+        <h2 class="rule60-title">The Golden Standard for Safe Listening</h2>
+        <div class="rule60-items">
+          <div class="rule60-item">
+            <div class="rule60-num">60<span>%</span></div>
+            <div class="rule60-text">Maximum volume level</div>
+          </div>
+          <div class="rule60-sep">·</div>
+          <div class="rule60-item">
+            <div class="rule60-num">60<span>m</span></div>
+            <div class="rule60-text">Max continuous use</div>
+          </div>
+          <div class="rule60-sep">·</div>
+          <div class="rule60-item">
+            <div class="rule60-num">60<span>m</span></div>
+            <div class="rule60-text">Rest between sessions</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIP CARDS -->
+      <div class="tips-list" id="tips-list"></div>
+
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-tab" data-screen="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-tab" data-screen="report">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Report</span>
+      </button>
+      <button class="nav-tab" data-screen="risk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Risk</span>
+      </button>
+      <button class="nav-tab active" data-screen="tips">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Tips</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ===== ALERT OVERLAY ===== -->
+  <div class="alert-overlay hidden" id="alert-overlay">
+    <div class="alert-box" id="alert-box">
+      <div class="alert-icon" id="alert-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h3 class="alert-title" id="alert-title">Time Limit Reached</h3>
+      <p class="alert-msg" id="alert-msg">You've been listening for 60 minutes. Please rest your ears.</p>
+      <div class="alert-grace" id="alert-grace-wrap">
+        <span>Auto-disconnect in </span>
+        <span class="grace-countdown" id="grace-countdown">5:00</span>
+      </div>
+      <div class="alert-btns">
+        <button class="alert-btn alert-btn-dismiss" id="alert-dismiss">I'll Rest Now</button>
+        <button class="alert-btn alert-btn-snooze" id="alert-snooze">Snooze 5 min</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
